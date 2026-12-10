@@ -8,6 +8,16 @@
     if(requested.protocol===base.protocol&&requested.host===base.host&&requested.pathname.startsWith(base.pathname))destination=requested;
   }catch{}
   const panel=document.querySelector('.login-panel');
+  const isBooking=destination.pathname.endsWith('/03-payment-page.html');
+  if(isBooking){
+    const notice=document.createElement('section');notice.className='login-reservation';
+    notice.setAttribute('aria-label','Cart reservation');
+    notice.innerHTML='<strong>Your cart is reserved for 15 minutes.</strong><p>Log in and complete your payment before the reservation expires, or continue as a guest.</p>';
+    panel.before(notice);
+  }
+  const advantages=document.createElement('section');advantages.className='login-benefits';
+  advantages.innerHTML='<h2>Why log in?</h2><ul><li>Collect Loyalty Points with your booking.</li><li>Use discount codes.</li><li>Save your details for a faster checkout next time.</li><li>Keep your bookings and family details in one place.</li></ul>';
+  panel.querySelector('.create-account').after(advantages);
   if(destination.pathname.endsWith('/03-payment-page.html')){
     const guest=document.createElement('a');guest.className='text-link';guest.textContent='Continue as a guest';
     const guestUrl=new URL(destination);guestUrl.searchParams.set('account','guest');guest.href=guestUrl.href;

@@ -22,7 +22,7 @@
     const base = CyberfunBenefits.amount(total) + (giftRow ? CyberfunBenefits.amount(giftRow[1]) : 0);
     const render = () => {
       section.replaceChildren(title);
-      const gift = CyberfunBenefits.benefit();
+      const gift = giftRow ? CyberfunBenefits.benefit() : null;
       const coupon = payment && params.get('account') === 'login' ? Number(section.dataset.discount || 0) : 0;
       const afterGift = Math.max(0, base - (gift?.value || 0));
       const discount = Math.floor(afterGift * coupon);

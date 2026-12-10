@@ -146,7 +146,7 @@
     product.after(form.querySelector('.birthday-package-includes'));
     product.after(note);
     productField.after(attractionField);
-    attractionField.after(guests.closest('.field'));
+    form.querySelector('#party-slots').closest('.field').after(guests.closest('.field'));
     const item=chosen(),day=dayIndex(),minimum=minimumForDay(day);
     const capacities=typeof attractionCapacities==='undefined'?{}:attractionCapacities;
     const maximum=item.games?Math.min(capacities[attraction.value]||Infinity,item.games===2?(capacities[second.value]||Infinity):Infinity):Infinity;

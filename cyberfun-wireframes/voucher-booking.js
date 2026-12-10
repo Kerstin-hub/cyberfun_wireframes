@@ -7,7 +7,7 @@
     tabs.append(tab);tabs.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
     let active=false;
     const style=document.createElement('style');
-    style.textContent='form.checkout.voucher-purchase .gift-voucher-field{display:none!important}';
+    style.textContent='form.checkout.voucher-purchase .gift-voucher-field{display:none!important}.voucher-product-panel[hidden]{display:none!important}';
     document.head.append(style);
     const panel=document.createElement('section');panel.className='field voucher-product-panel';panel.hidden=true;
     panel.innerHTML='<label for="voucher-product">Choose product</label><select id="voucher-product"></select><label for="voucher-quantity">Number of guests / vouchers</label><div class="guest-stepper"><button type="button" data-voucher-step="-1" aria-label="Decrease voucher quantity">&minus;</button><input id="voucher-quantity" type="number" min="1" value="1" step="1" inputmode="numeric"><button type="button" data-voucher-step="1" aria-label="Increase voucher quantity">+</button></div>';

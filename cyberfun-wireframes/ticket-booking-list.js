@@ -124,7 +124,7 @@ const attractionCapacities = {Pixel:14,Karaoke:14,Darts:10,Lasertag:24};
     selectedVariant=selectedProduct().index;
     duration.style.display='none';
     product.closest('.field').after(duration);
-    duration.after(guests.closest('.field'));
+    form.querySelector('#ticket-slots').closest('.field').after(guests.closest('.field'));
     form.querySelectorAll('[data-mode]').forEach(button=>{button.textContent=button.dataset.mode==='family'?'Before 19h: all ages':'After 19h: 16+ only';});
     form.querySelectorAll('#ticket-slots [data-time]').forEach(button=>{
       button.hidden=currentMode==='adult'&&button.dataset.time<'19:00';

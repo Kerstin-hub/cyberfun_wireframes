@@ -26,26 +26,4 @@
     update();
   };
   window.CyberfunBenefits = {money, amount, benefit, mount};
-  const init = () => {
-    const form = document.querySelector('form.checkout');
-    if (!form || typeof updateSummary !== 'function') return;
-    const summary = form.querySelector('.summary');
-    if (!summary) return;
-    const line = document.createElement('div');
-    line.className = 'summary-row hidden';
-    line.innerHTML = '<span>Gift voucher</span><strong></strong>';
-    summary.querySelector('.summary-row.total').before(line);
-    const original = updateSummary;
-    updateSummary = function(...args) {
-      original(...args);
-      const gift = form.classList.contains('voucher-purchase') ? null : benefit(), total = form.querySelector('#summary-total'), base = amount(total.textContent);
-      line.classList.toggle('hidden', !gift);
-      line.querySelector('strong').textContent = gift ? '−' + money(Math.min(base, gift.value)) : '';
-      if (gift) total.textContent = money(Math.max(0, base - gift.value));
-    };
-    mount(summary, () => updateSummary());
-    updateSummary();
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
 })();

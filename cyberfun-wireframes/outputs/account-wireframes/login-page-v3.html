@@ -25,7 +25,12 @@
       .mobile-nav { display:none; gap:.4rem; padding:1rem; border-bottom:1px solid var(--line); background:var(--soft); }
       .mobile-nav.open { display:grid; }
       .mobile-nav a { padding:.7rem; border:1px solid var(--line); border-radius:6px; background:var(--paper); font-weight:800; }
-      .login-main { display:grid; place-items:center; min-height:720px; padding:clamp(2rem,7vw,7rem) 1rem; background:var(--soft); }
+      .login-main { display:grid; place-items:center; gap:1rem; min-height:720px; padding:clamp(2rem,7vw,7rem) 1rem; background:var(--soft); }
+      .login-reservation{width:min(460px,100%);padding:1rem;border-left:3px solid var(--ink);background:var(--paper);box-sizing:border-box}
+      .login-reservation p{margin:0.5rem 0 0}
+      .login-benefits{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}
+      .login-benefits h2{font-size:1.1rem;margin:0 0 0.6rem}
+      .login-benefits ul{padding-left:1.2rem;margin:0;color:var(--muted);font-size:0.9rem;line-height:1.7}
       .login-panel { width:min(460px,100%); padding:clamp(1.3rem,4vw,2.2rem); border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); }
       .eyebrow { margin:0 0 .6rem; color:var(--muted); font-size:.78rem; font-weight:900; text-transform:uppercase; }
       h1 { margin:0 0 .6rem; font-size:clamp(2.2rem,5vw,3.5rem); line-height:1; }
@@ -96,7 +101,7 @@
     </script>
   <link rel="stylesheet" href="../../membership-payment.css?v=20261125">
   <script src="../../registration-fields.js?v=20261126-newsletter"></script>
-  <script src="../../account-login.js?v=20261125"></script>
-  <script src="../../navigation-submenus.js?v=20261126-attractions-only"></script>
+  <script src="../../account-login.js?v=20261210-reservation"></script>
+  <script src="../../navigation-submenus.js?v=20261210-clean-booking"></script>
   </body>
 </html>
