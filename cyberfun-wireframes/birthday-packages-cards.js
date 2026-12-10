@@ -132,6 +132,7 @@
     });
   };
   const originalSummary=updateSummary;
+  let lastPartyDate=currentDate;
   updateSummary=function(event){
     packageCards.hidden=currentCategory!=='birthday';
     if(currentCategory==='birthday')currentDuration=chosen().jump+chosen().games*chosen().gameMinutes/60;
@@ -148,6 +149,10 @@
     productField.after(attractionField);
     form.querySelector('#party-slots').closest('.field').after(guests.closest('.field'));
     const item=chosen(),day=dayIndex(),minimum=minimumForDay(day);
+    if(currentDate!==lastPartyDate){
+      guests.value=String(minimum);
+      lastPartyDate=currentDate;
+    }
     const capacities=typeof attractionCapacities==='undefined'?{}:attractionCapacities;
     const maximum=item.games?Math.min(capacities[attraction.value]||Infinity,item.games===2?(capacities[second.value]||Infinity):Infinity):Infinity;
     const count=Math.min(maximum,Math.max(minimum,Math.floor(Number(guests.value)||0)));
