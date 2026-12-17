@@ -1,4 +1,12 @@
 (() => {
+  document.querySelectorAll('[data-book-attraction]').forEach(link => {
+    link.addEventListener('click', () => {
+      const booking=document.querySelector('form.checkout');
+      booking?.querySelector('[data-category="ticket"]')?.click();
+      const choice=[...booking?.querySelectorAll('[data-attraction-choice]')||[]].find(button=>button.dataset.attractionChoice===link.dataset.bookAttraction);
+      choice?.click();
+    });
+  });
   const benefitsScript = document.createElement('script');
   benefitsScript.src = new URL('checkout-benefits.js?v=20261210-clean-booking', document.currentScript.src).href;
   document.head.append(benefitsScript);

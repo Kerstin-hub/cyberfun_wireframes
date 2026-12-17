@@ -135,7 +135,7 @@ const attractionCapacities = {Pixel:14,Karaoke:14,Darts:10,Lasertag:24};
     }
     const item=selectedItem(),variant=item.variants[selectedVariant]||item.variants[0];
     const minimum=variant.min[weekend()?1:0];
-    const minimumKey=product.value;
+    const minimumKey=product.value+'|'+currentDate;
     if(guestMinimumKey!==minimumKey){guests.value=String(minimum);guestMinimumKey=minimumKey;}
     const maximum=attractionCapacities[item.name];
     attractionMinimum.textContent=`Minimum guests: Mon–Thu ${variant.min[0]} · Fri–Sun ${variant.min[1]}`+(maximum?` · Maximum ${maximum} guests`:'');
