@@ -43,7 +43,7 @@
       const count=Math.max(1,Math.floor(Number(quantity.value)||1));
       if(args[0]?.type!=='input')quantity.value=String(count);
       summary.querySelectorAll('.summary-row').forEach(row=>{
-        const label=row.querySelector('span')?.textContent.trim();
+        const label=(window.CyberfunLanguage ? window.CyberfunLanguage.sourceText(row.querySelector('span')) : row.querySelector('span')?.textContent || '').trim();
         const keep=['Category','Selection','Guests / units','Price per person','Total'].includes(label);
         if(!rowState.has(row))rowState.set(row,{hidden:row.hidden,display:row.style.display});
         row.style.display=keep?'':'none';
@@ -55,7 +55,7 @@
       form.querySelector('#summary-basis').textContent=price(item.price);
       const total=item.price*count;
       summary.querySelectorAll('.summary-row').forEach(row=>{
-        if(row.querySelector('span')?.textContent.trim()==='Gift voucher'){
+        if((window.CyberfunLanguage ? window.CyberfunLanguage.sourceText(row.querySelector('span')) : row.querySelector('span')?.textContent || '').trim()==='Gift voucher'){
           row.style.display='none';
           row.querySelector('strong').textContent='';
         }

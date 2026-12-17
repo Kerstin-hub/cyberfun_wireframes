@@ -76,7 +76,8 @@ const attractionCapacities = {Pixel:14,Karaoke:14,Darts:10,Lasertag:24};
   const continueButton=form.querySelector('.summary .button.block');
   continueButton.addEventListener('click',()=>{
     if(continueButton.disabled)return;
-    const rows=[...form.querySelectorAll('.summary-row')].filter(row=>getComputedStyle(row).display!=='none').map(row=>[row.querySelector('span')?.textContent?.trim(),row.querySelector('strong')?.textContent?.trim()]).filter(([label,value])=>label&&value);
+    const sourceText = element => window.CyberfunLanguage ? window.CyberfunLanguage.sourceText(element) : element?.textContent || '';
+    const rows=[...form.querySelectorAll('.summary-row')].filter(row=>getComputedStyle(row).display!=='none').map(row=>[sourceText(row.querySelector('span')).trim(),sourceText(row.querySelector('strong')).trim()]).filter(([label,value])=>label&&value);
     const target=new URL(registrationUrl);target.searchParams.set('booking',JSON.stringify(rows));window.location.href=target.href;
   });
   const dayLabels=[...calendar.querySelectorAll('.calendar-day:not(.empty)')].map(button=>{
